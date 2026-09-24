@@ -8,7 +8,7 @@ export interface AgentConfig {
   /** Which provider adapter to use. 'xai' = direct xAI API (full Grok
    *  reasoning traces vs. OpenRouter's ~200-char summaries — §2.5); the
    *  grok seat flips to it when XAI_API_KEY is set (config.ts). */
-  adapter: 'openrouter' | 'xai';
+  adapter: 'openrouter' | 'xai' | 'talkie';
   /** Per-seat OpenRouter provider pinning — overrides sampling.providerOrder
    *  for this seat only. Routing-drift control (§6.1) and the logprobs
    *  unlock (§2.6): the same slug returns logprobs on some providers and
@@ -475,6 +475,13 @@ export interface TurnTelemetry {
    *  turnSteps+1 when the agentic loop ran. Stamped on the spoken message
    *  so cost-per-turn is queryable from the mirror. */
   calls?: number;
+  /** Characters of prompt this seat could not be shown because they did not
+   *  fit its context window (talkie.ts). Only small-context seats set it, and
+   *  only when something was cut. Characters, not messages: the room merges
+   *  the whole transcript into one user message, so a message count would say
+   *  nothing. A vintage voice that heard the last few turns is a different
+   *  datum from one that heard the room, and without this it is invisible. */
+  contextDropped?: number;
 }
 
 /** Tool events carry `step` (F4¾): which action of the turn this was, 1-based.

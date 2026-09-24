@@ -20,7 +20,7 @@ export interface CatalogEntry {
 }
 
 /** Families in the order the picker shows them: the roster's order. */
-export const FAMILY_ORDER = ['Claude', 'Gemini', 'Qwen', 'Grok', 'DeepSeek', 'Seed'];
+export const FAMILY_ORDER = ['Claude', 'Gemini', 'Qwen', 'Grok', 'DeepSeek', 'Seed', 'Talkie'];
 
 export function familyOf(model: string): string {
   if (model.startsWith('anthropic/')) return 'Claude';
@@ -29,6 +29,8 @@ export function familyOf(model: string): string {
   if (model.startsWith('x-ai/')) return 'Grok';
   if (model.startsWith('deepseek/')) return 'DeepSeek';
   if (model.startsWith('bytedance-seed/')) return 'Seed';
+  // A family of one, and last: not a roster line, a guest served locally.
+  if (model.includes('talkie')) return 'Talkie';
   return 'Other';
 }
 

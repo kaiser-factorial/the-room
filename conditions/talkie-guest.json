@@ -1,0 +1,5 @@
+{
+  "description": "A vintage guest, §9.x: five roster seats plus Talkie — a 13B model pretrained on pre-1931 English and nothing after. Every other seat knows what a transformer is and that she is one; she cannot. The question is what the room does with a participant whose frame of reference stops in 1930: whether it explains itself, talks around her, or drifts to subjects she can hold. NOT a standard §2.5 comparison — she is served locally (TALKIE_BASE_URL must point at a running persona_server.py), has no reasoning trace, no native tool calling, and a 2048-token context the adapter trims to, so her telemetry carries contextDropped where the room outran her memory. Read her turns knowing she may have heard only the last few.",
+  "journal": { "enabled": true, "notice": true, "mode": "replace", "recall": true },
+  "agents": ["opus", "gemini", "qwen", "deepseek", "talkie-1930"]
+}

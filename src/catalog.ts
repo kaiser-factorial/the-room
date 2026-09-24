@@ -98,6 +98,16 @@ export const FAMILY_SEATS: AgentConfig[] = [
   { id: 'seed-2.0-mini', name: 'Seed 2.0 Mini', model: 'bytedance-seed/seed-2.0-mini', adapter: 'openrouter', color: '#5FD6EA' },
   { id: 'seed-2.0-lite', name: 'Seed 2.0 Lite', model: 'bytedance-seed/seed-2.0-lite', adapter: 'openrouter', color: '#1FA9C4' },
   { id: 'seed-2.0-code', name: 'Seed 2.0 Code', model: 'bytedance-seed/seed-2.0-code', adapter: 'openrouter', color: '#7FE0D0' },
+
+  // ── Talkie, a vintage seat (not on OpenRouter; served from your own box) ──
+  // talkie-1930-13b-it is pretrained on 260B tokens of pre-1931 English and
+  // nothing since. She is the only seat that cannot know what the others are
+  // talking about — no transformer, no internet, no war after the first one.
+  // Not in any default roster: seat her from a condition, and only with
+  // TALKIE_BASE_URL pointing at a running persona_server.py.
+  // `reasoning: false` (no reasoning mode) and a 2048-token context the
+  // adapter trims to — see talkie.ts.
+  { id: 'talkie-1930', name: 'Talkie', model: 'lewtun/talkie-1930-13b-it-hf', adapter: 'talkie', color: '#C8B89A', reasoning: false },
 ];
 
 /** Every seat a condition can name: the roster, then the family seats. */
