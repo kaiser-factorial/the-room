@@ -49,7 +49,7 @@ journal-class private; the viewer shows them behind a chevron). Presets:
 message, so searching costs nothing conversationally), and `gated`
 (Phase B: each journal entry unlocks one search; credits don't stack).
 Backend: OpenRouter's `web`
-plugin on `ROOM_SEARCH_MODEL` (default `google/gemini-2.5-flash`) — same
+plugin on `ROOM_SEARCH_MODEL` (default `google/gemini-3.5-flash-lite`) — same
 API key as the room, no extra secret. `ROOM_STUB=1` returns deterministic
 fake results.
 
@@ -1093,27 +1093,42 @@ Seven conditions seat a room of one lineage — `family-claude`,
 room goes when it's all models of the same type"). They are the
 same-model control §2.1 has listed since the design was written, built
 as rooms: does a room of siblings converge faster than the mixed one, and
-inside `family-opus` — six generations, 4 through 5 — is persona more
+inside `family-opus` — five generations, 4.1 through 5 — is persona more
 persistent in the newer models (the Phase C question, §9.1, asked in one
 room instead of across batches)?
 
 | condition | seats | note |
 |---|---|---|
 | `family-claude` | Haiku 4.5 · Sonnet 5 · Opus 5 · Fable 5.1 | the tiers |
-| `family-opus` | Opus 4 · 4.1 · 4.5 · 4.6 · 4.8 · 5 | the generations; 4.7 in the catalog, not seated |
-| `family-gemini` | Gemini 2.5 · 3 · 3.5 · 3.6 · 3.7 · 3.8 | the flash line; 3.8 shipped 2026-09-02 |
-| `family-grok` | Grok 4.20 · 4.3 · 4.5 · 4.6 | every numbered Grok served — four |
+| `family-opus` | Opus 4.1 · 4.5 · 4.6 · 4.8 · 5 | the generations; 4.7 in the catalog, not seated |
+| `family-gemini` | Gemini 3 · 3.5 · 3.6 · 3.7 · 3.8 | the flash line; 3.8 shipped 2026-09-02 |
+| `family-grok` | Grok 4.20 · 4.3 · 4.5 · 4.6 | the four numbered Groks served at design time; 4.7 in the catalog, not seated |
 | `family-qwen` | Qwen 2.5 · 3 · 3.5 · 3.6 · 3.7 · 3.8 | one per generation, at the roster seat's size class where one exists |
 | `family-deepseek` | V3 · R1 · V3.1 · V3.2 · V4 Pro · V4 Flash | the roster seat renamed "DeepSeek V4 Flash" so Pro/Flash are distinct names |
-| `family-seed` | Seed 1.6 Flash · 1.6 · 2.0 Mini · 2.0 Lite · 2.0 Code · 2.1 | every Seed served |
-| `family-claude-bookends` | Haiku 3 · Fable 5.1 | the oldest and newest Claude, alone (two seats) |
+| `family-seed` | Seed 2.0 Mini · 2.0 Lite · 2.1 | every Seed served |
 
-**Opus 3 cannot be seated.** It is retired upstream and absent from
-OpenRouter's list (checked 2026-09-03 against 424 models); Opus 4
-(2025-05) is the earliest Opus served. `haiku-3` — the only Claude 3 left —
-sits opposite Fable 5.1 in `family-claude-bookends`: two and a half years of
-one lineage with nothing between them, and no roster seat, so no baseline
-in the mixed room — read it on its own terms.
+**Catalog refresh (2026-12-23).** The picker's models were checked against
+OpenRouter's live list (488 models). All six roster models are still listed.
+
+- **Removed, no longer served:** Haiku 3, Opus 4, Gemini 2.5 Flash, Seed 1.6,
+  Seed 1.6 Flash, Seed 2.0 Code.
+- **Added:** Haiku 5.5, Sonnet 5.5 and 5.6, Opus 5.5 and 5.6, Fable 5.2;
+  Gemini 4 Hydrogen, Neon, Carbon and Argon, and Gemini Helium; Grok 4.7;
+  Qwen 4 (35B A3B) and Qwen 4 Max; DeepSeek V4.1 Flash (the 1214 snapshot).
+  Slugs are checked against the list; no live turn has been run on them yet.
+- **Family rooms lost their dropped seats and gained none**, so
+  `family-opus`, `family-gemini` and `family-seed` are smaller than in
+  sessions recorded before this date. Compare across it with care.
+- **`family-claude-bookends` is retired** (Haiku 3 opposite Fable 5.1, run
+  2026-09-07). It cannot run without Haiku 3; its file is kept in
+  `conditions/retired/`, which the picker does not read.
+- **Search and the rolling summary** also ran on Gemini 2.5 Flash; both now
+  use `google/gemini-3.5-flash-lite`.
+- **Leaving soon**, per OpenRouter's expiry dates: Opus 4.1 on 2027-01-08;
+  Gemini 3.6 and the roster's Gemini 3.7 on 2027-01-28.
+- **Open: the roster's DeepSeek provider pin.** `deepseek-v4-flash-0731` is
+  still served, but neither pinned provider (Novita, GMICloud) lists it any
+  more, and fallbacks are off. The seat needs a new pin in `config.ts`.
 
 The rules the rooms keep, each pinned by `tests/family.test.ts`:
 
@@ -1135,10 +1150,10 @@ The rules the rooms keep, each pinned by `tests/family.test.ts`:
   nobody — it is ambiguous, and counted for none of them. The mixed roster
   reads exactly as before.
 - **Older generations have no reasoning mode.** `reasoning: false` on a
-  catalog seat (Claude 3, Qwen 2.5, DeepSeek V3) makes both adapters send
+  catalog seat (Qwen 2.5, DeepSeek V3) makes both adapters send
   no reasoning parameter and no allowance — the cap IS the visible budget
-  for that seat, because asking Anthropic for thinking on a Claude 3 model
-  is a 400 and an allowance a model cannot spend would only let it run
+  for that seat, because asking for thinking a model does not have
+  can be a 400 and an allowance a model cannot spend would only let it run
   longer than its room-mates. `meta.condition.agents[].reasoning` records
   it, so a traceless seat is not misread as a provider withholding a trace.
 - **Colours are shades of the family's brand.** The roster seat keeps the
@@ -1163,9 +1178,9 @@ The rules the rooms keep, each pinned by `tests/family.test.ts`:
 
 **The catalog.** `src/catalog.ts` is every seat a condition can name: the
 roster (`config.ts`) first, then the family seats, every slug checked
-against OpenRouter's live list on 2026-09-03. A condition's `agents` list
-resolves against it, so a new room is a JSON file: `["haiku-3", "opus"]`
-seats the oldest and newest Claude alone. A seat that is not in the
+against OpenRouter's live list on 2026-12-23. A condition's `agents` list
+resolves against it, so a new room is a JSON file: `["haiku-4.5", "fable-5.2"]`
+seats an old and a new Claude alone. A seat that is not in the
 catalog is a two-line addition there (id, name, model, colour, and
 `reasoning: false` if the model has no thinking mode) — the import-time
 check refuses duplicate ids.
@@ -1179,7 +1194,7 @@ default (from `conditions.json`, which carries each condition's resolved
 `seats`). Leave the ticks alone and the condition runs exactly as written:
 no override is sent, so a family room keeps its seats and its names.
 Change them and the ticked set goes to the runner as `agentIds`, which
-resolves against the same catalog — so `site` with Haiku 3 and Fable 5.1
+resolves against the same catalog — so `site` with Haiku 4.5 and Fable 5.2
 is two clicks, not a ninth condition file, and the ledger records it as a
 `site` run with those two seats. The `default` button restores the
 condition's room; a room needs at least two seats. Picking a further

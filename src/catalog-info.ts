@@ -1,7 +1,7 @@
 // Emit catalog.json for the viewer's admin panel: every seat a room can
 // hold, grouped by family, so the seat picker can offer the whole catalog
 // rather than only the roster. Situation and seats are two axes — `site`
-// with Haiku 3 and Fable 5.1 is a click, not a ninth condition file — and
+// with Haiku 4.5 and Fable 5.2 is a click, not a ninth condition file — and
 // the runner already resolves any catalog id passed as `agentIds`
 // (conditions.ts), so this is the viewer half of a change the runner does
 // not need. Run at deploy time by deploy/deploy.sh:

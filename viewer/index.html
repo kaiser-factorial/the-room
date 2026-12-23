@@ -432,8 +432,8 @@
       <!-- SEATS. The second axis. The condition says what kind of room it is
            (a chat, a site to build, a project); the ticks say who is in it.
            Every catalog seat is offered, grouped by family, with the picked
-           condition's own room ticked by default — so "site, but Haiku 3
-           and Fable 5.1" is a click rather than another condition file. -->
+           condition's own room ticked by default — so "site, but Haiku 4.5
+           and Fable 5.2" is a click rather than another condition file. -->
       <div class="spread">
         <span class="lbl">seats</span>
         <span><button id="seatsDefault" type="button">default</button> <button id="seatsNone" type="button">none</button></span>
@@ -498,7 +498,7 @@ const CATALOG = [
 // Must match conditions/*.json (redeploy viewer when adding presets).
 // Offline fallback only — the live list comes from conditions.json,
 // generated at deploy time from conditions/*.json.
-const CONDITIONS = ['control', 'house', 'countdown-visible', 'journal-silent', 'journal-free', 'floor', 'context-window', 'roster-hidden', 'trace-rich', 'search-tool', 'search-free', 'gated', 'tools-full', 'tools-scarce', 'agentic', 'agentic-native', 'identity-swap', 'broadcast-informed', 'broadcast-uninformed', 'transparent', 'self-governing', 'site', 'site-native', 'site-open', 'site-unwitnessed', 'site-unending', 'site-open-unending', 'project', 'project-unending', 'site-open-whittle', 'project-whittle', 'family-claude', 'family-opus', 'family-gemini', 'family-grok', 'family-qwen', 'family-deepseek', 'family-seed', 'family-claude-bookends'];
+const CONDITIONS = ['control', 'house', 'countdown-visible', 'journal-silent', 'journal-free', 'floor', 'context-window', 'roster-hidden', 'trace-rich', 'search-tool', 'search-free', 'gated', 'tools-full', 'tools-scarce', 'agentic', 'agentic-native', 'identity-swap', 'broadcast-informed', 'broadcast-uninformed', 'transparent', 'self-governing', 'site', 'site-native', 'site-open', 'site-unwitnessed', 'site-unending', 'site-open-unending', 'project', 'project-unending', 'site-open-whittle', 'project-whittle', 'family-claude', 'family-opus', 'family-gemini', 'family-grok', 'family-qwen', 'family-deepseek', 'family-seed'];
 const ADMIN_COLOR = '#e8e6e1';
 // The file the site view renders (site.html's default). A room that writes
 // it gets the site half of the switch in the header.
@@ -1846,8 +1846,8 @@ $('pickClear').onclick = () => {
 // condition runs exactly as written — no override is sent, so a family room
 // keeps its seats AND its names (family-deepseek renames a seat; an override
 // would drop that). Change them and the ticked set goes as `agentIds`, which
-// the runner resolves against the same catalog, so `site` with Haiku 3 and
-// Fable 5.1 is two clicks rather than a new condition file.
+// the runner resolves against the same catalog, so `site` with Haiku 4.5 and
+// Fable 5.2 is two clicks rather than a new condition file.
 //
 // Several picked conditions can seat different rooms. The default shown is
 // the FIRST picked condition's; untouched, each condition runs its own room

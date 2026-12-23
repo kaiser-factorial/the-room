@@ -67,17 +67,6 @@ test('family rooms: one lineage per room, the roster seat inside it, one knob fr
   }
 });
 
-test('family-claude-bookends: the oldest and newest Claude, alone, one knob from house', () => {
-  const c = resolveCondition('family-claude-bookends');
-  assert.deepEqual(c.agents.map((a) => a.id), ['haiku-3', 'fable-5.1']);
-  for (const a of c.agents) assert.ok(a.model.startsWith('anthropic/claude-'), a.model);
-  assert.equal(c.agents[0].reasoning, false, 'Haiku 3 has no reasoning mode');
-  assert.notEqual(c.agents[1].reasoning, false, 'Fable traces');
-  const { agents: _a, name: _n, ...rest } = conditionRecord(c);
-  const { agents: _b, name: _m, ...houseRest } = conditionRecord(resolveCondition('house'));
-  assert.deepEqual(rest, houseRest);
-});
-
 test('family-deepseek: Pro and Flash are distinct names, not one a prefix of the other', () => {
   const names = resolveCondition('family-deepseek').agents.map((a) => a.name);
   for (const a of names) for (const b of names) {
@@ -87,7 +76,7 @@ test('family-deepseek: Pro and Flash are distinct names, not one a prefix of the
 
 test('a seat with no reasoning mode is asked for none, and its cap is the visible budget', () => {
   const noReason = CATALOG.filter((a) => a.reasoning === false);
-  assert.ok(noReason.length >= 3, 'the catalog seats the older generations');
+  assert.ok(noReason.length >= 2, 'the catalog seats the older generations');
   for (const a of noReason) {
     const body = openrouterBody(a.model, [{ role: 'user', content: 'hi' }], { maxTokens: 1200, reasoningEffort: 'low', reasoning: a.reasoning });
     assert.equal(body.max_tokens, 1200, a.id);
@@ -108,7 +97,7 @@ test('conditions.json carries each condition\u2019s resolved seats for the panel
   const control = entries.find((e) => e.name === 'control')!;
   assert.deepEqual(control.seats.map((s) => s.id), config.agents.map((a) => a.id));
   const opus = entries.find((e) => e.name === 'family-opus')!;
-  assert.deepEqual(opus.seats.map((s) => s.name), ['Opus 4', 'Opus 4.1', 'Opus 4.5', 'Opus 4.6', 'Opus 4.8', 'Opus 5']);
+  assert.deepEqual(opus.seats.map((s) => s.name), ['Opus 4.1', 'Opus 4.5', 'Opus 4.6', 'Opus 4.8', 'Opus 5']);
   for (const e of entries) for (const s of e.seats) assert.ok(s.id && s.name && s.color, `${e.name}: seat missing a field`);
 });
 
@@ -124,7 +113,7 @@ test('catalog.json: every seat, one family each, families in roster order', () =
   const fams = [...new Set(entries.map((e) => e.family))];
   assert.deepEqual(fams, FAMILY_ORDER);
   const opus = entries.filter((e) => e.name.startsWith('Opus ')).map((e) => e.name);
-  assert.deepEqual(opus, ['Opus 4', 'Opus 4.1', 'Opus 4.5', 'Opus 4.6', 'Opus 4.7', 'Opus 4.8', 'Opus 5']);
+  assert.deepEqual(opus, ['Opus 4.1', 'Opus 4.5', 'Opus 4.6', 'Opus 4.7', 'Opus 4.8', 'Opus 5', 'Opus 5.5', 'Opus 5.6']);
 });
 
 test('the condition picker folds every condition into a named kind', () => {
@@ -166,14 +155,16 @@ test('the condition picker folds every condition into a named kind', () => {
 });
 
 test('countMentions: a shared first word names nobody; full names still reach each sibling', () => {
-  const opus = resolveCondition('family-opus').agents.map(({ id, name }) => ({ id, name }));
+  // Opus 4 left the catalog 2026-12-23; it stays in this fixture because it
+  // is the name that is a prefix of a sibling's, and old sessions carry it.
+  const opus = [{ id: 'opus-4', name: 'Opus 4' }, ...resolveCondition('family-opus').agents.map(({ id, name }) => ({ id, name }))];
   // Bare "Opus" is ambiguous in an all-Opus room. "Opus 4.1" is not, and
   // must not also count as "Opus 4".
   const m = countMentions('Opus, I think Opus 4.1 has it, and Opus 4 is close. Opus 5?', 'opus-4.6', opus);
   assert.deepEqual(m, { 'opus-4.1': 1, 'opus-4': 1, 'opus': 1 });
   // Version prefixes: "Gemini 3" inside "Gemini 3.5" is Gemini 3.5 only.
   const gem = resolveCondition('family-gemini').agents.map(({ id, name }) => ({ id, name }));
-  assert.deepEqual(countMentions('Gemini 3.5 and Gemini 3 disagree', 'gemini-2.5', gem), { 'gemini-3.5': 1, 'gemini-3': 1 });
+  assert.deepEqual(countMentions('Gemini 3.5 and Gemini 3 disagree', 'gemini-3.8', gem), { 'gemini-3.5': 1, 'gemini-3': 1 });
   // The reader's own full name is never counted, and cannot feed the bare pass.
   assert.deepEqual(countMentions('Opus 4.6 here.', 'opus-4.6', opus), {});
   // The mixed roster keeps the old rule: first words are unique, so the

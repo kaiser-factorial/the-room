@@ -121,6 +121,9 @@ V3.2 / V4 Pro (`deepseek/deepseek-chat-v3-0324`, `-r1-0528`,
 `seed-2.0-mini`, `-lite`, `-code`). Claude 3, Qwen 2.5 and DeepSeek V3 carry
 `reasoning: false` — no reasoning mode, so no reasoning parameter and no
 allowance; traceless by construction, stamped in meta.
+*(Pool amended 2026-12-23: six seats dropped by OpenRouter removed, fifteen
+newer models added — README "Catalog refresh" has the list; `src/catalog.ts`
+is the current pool.)*
 
 **Extended pool (config-only additions, later batches):** GPT-5.6 Luna
 (`openai/gpt-5.6-luna`), Laguna (`poolside/laguna-s-2.1` or `laguna-m.1`),
