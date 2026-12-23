@@ -15,7 +15,7 @@ const API_URL = 'https://openrouter.ai/api/v1/chat/completions';
 
 /** Cheap, fast seat for the web plugin; never a roster model (the searcher
  *  must not be a voice in the room — same non-roster rule as the judge). */
-export const SEARCH_MODEL = process.env.ROOM_SEARCH_MODEL || 'google/gemini-2.5-flash';
+export const SEARCH_MODEL = process.env.ROOM_SEARCH_MODEL || 'google/gemini-3.5-flash-lite';
 
 interface Annotation {
   type?: string;

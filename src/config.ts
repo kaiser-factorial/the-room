@@ -171,8 +171,9 @@ export const config: RoomConfig = {
   interTurnDelaySeconds: num('ROOM_DELAY', 8),
 };
 
-/** Model used to regenerate the rolling summary (window policy only). */
-export const SUMMARIZER_MODEL = 'google/gemini-2.5-flash';
+/** Model used to regenerate the rolling summary (window policy only).
+ *  Was gemini-2.5-flash until OpenRouter dropped it (2026-12-23). */
+export const SUMMARIZER_MODEL = 'google/gemini-3.5-flash-lite';
 
 function shuffleMode(): import('./types.js').ShuffleMode {
   switch (process.env.ROOM_SHUFFLE) {
